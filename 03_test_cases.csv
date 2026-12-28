@@ -1,0 +1,21 @@
+﻿用例编号,检查对象,检查内容,检查方法（SQL 思路）,预期结果,实际结果,是否通过,备注
+TC-C01,customers,客户表行数核对,COUNT(*) 对比 customers_src / customers_tgt,源 20 行，目标 21 行，差 +1,customers_src 20，customers_tgt 21，差 +1,否,客户表目标多 1 行
+TC-C02,customers,客户业务主键重复,GROUP BY customer_id HAVING COUNT(*)>1,customer_id=1010 出现 2 次,customer_id=1010 出现 2 条,否,业务主键重复
+TC-C03,customers,目标表缺失客户,customers_src LEFT JOIN customers_tgt，t.customer_id IS NULL,缺失 customer_id=1006,缺失 customer_id=1006,否,源有目标无
+TC-C04,customers,目标表多余客户,customers_tgt LEFT JOIN customers_src，s.customer_id IS NULL,多余 customer_id=1021,多余 customer_id=1021,否,目标有源无
+TC-C05,customers,phone 空值,WHERE phone IS NULL,customer_id=1004 的 phone 为空,customer_id=1004 的 phone 为空,否,NULL
+TC-C06,customers,city 空值,WHERE city IS NULL,customer_id=1013 的 city 为空,customer_id=1013 的 city 为空,否,NULL
+TC-C07,customers,customer_name 不一致,按 customer_id JOIN，比较 customer_name,customer_id=1008：源 周敏 / 目标 周敏敏,customer_id=1008：源 周敏 / 目标 周敏敏,否,姓名不一致
+TC-C08,customers,phone 不一致,按 customer_id JOIN，比较 phone,customer_id=1012：源 13800001012 / 目标 13800001212,customer_id=1012：源 13800001012 / 目标 13800001212,否,电话不一致
+TC-C09,customers,city 不一致,按 customer_id JOIN，比较 city,customer_id=1015：源 天津 / 目标 北京,customer_id=1015：源 天津 / 目标 北京,否,城市不一致
+TC-C10,customers,status 不一致,按 customer_id JOIN，比较 status,customer_id=1002：源 active / 目标 inactive,customer_id=1002：源 active / 目标 inactive,否,状态不一致
+TC-C11,customers,updated_at 不一致,按 customer_id JOIN，比较 updated_at,无差异（0 条）,0 条,是,updated_at 一致
+TC-O01,orders,订单表行数核对,COUNT(*) 对比 orders_src / orders_tgt,源 20 行，目标 21 行，差 +1,orders_src 20，orders_tgt 21，差 +1,否,订单表目标多 1 行
+TC-O02,orders,订单业务主键重复,GROUP BY order_id HAVING COUNT(*)>1,order_id=2010 出现 2 次,order_id=2010 出现 2 条,否,业务主键重复
+TC-O03,orders,目标表缺失订单,orders_src LEFT JOIN orders_tgt，t.order_id IS NULL,缺失 order_id=2006,缺失 order_id=2006,否,源有目标无
+TC-O04,orders,目标表多余订单,orders_tgt LEFT JOIN orders_src，s.order_id IS NULL,多余 order_id=2021,多余 order_id=2021,否,目标有源无
+TC-O05,orders,孤儿订单（引用不存在的客户）,orders_tgt LEFT JOIN customers_tgt，c.customer_id IS NULL,order_id=2008 的 customer_id=9999,order_id=2008 的 customer_id=9999,否,客户 9999 在目标客户表不存在
+TC-O06,orders,amount 不一致,按 order_id JOIN，比较 amount,order_id=2002：源 299.00 / 目标 399.00,order_id=2002：源 299.00 / 目标 399.00,否,金额不一致
+TC-O07,orders,order_status 不一致,按 order_id JOIN，比较 order_status,order_id=2004：源 paid / 目标 pending,order_id=2004：源 paid / 目标 pending,否,状态不一致
+TC-O08,orders,customer_id 不一致,按 order_id JOIN，比较 customer_id,order_id=2013：源 1013 / 目标 1014,order_id=2013：源 1013 / 目标 1014,否,客户不一致
+TC-O09,orders,order_date 不一致,按 order_id JOIN，比较 order_date,无差异（0 条）,0 条,是,order_date 一致
